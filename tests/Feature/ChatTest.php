@@ -31,7 +31,8 @@ it('shows the chat with its greeting in the block', function () {
         ->toContain('placeholder="Bijv. kan AI onze facturen verwerken?"')
         ->toContain('Waar blijven onze gegevens?')
         ->toContain('Antwoorden komen van AI en kunnen onvolledig zijn.')
-        ->toContain(route('assistant.css', 'chat.css'));
+        ->toContain(route('assistant.css', 'chat.css'))
+        ->toContain(route('assistant.js', 'chat.js'));
 });
 
 it('leaves the caching of the page with the chat to the site', function () {

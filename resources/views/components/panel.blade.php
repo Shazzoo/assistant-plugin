@@ -25,6 +25,8 @@
 
 @once
     <link rel="stylesheet" href="{{ route('assistant.css', 'chat.css') }}">
+    {{-- Zonder defer: de Alpine-componenten moeten er zijn voordat Livewire Alpine start. --}}
+    <script src="{{ route('assistant.js', 'chat.js') }}"></script>
 @endonce
 
 <div {{ $attributes->class(['assistant-panel']) }}>

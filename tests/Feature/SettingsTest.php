@@ -105,6 +105,7 @@ it('speaks English on an English site', function () {
 it('serves its own stylesheet and script, and nothing else', function () {
     $this->get(route('assistant.css', 'chat.css'))->assertOk()->assertHeader('Content-Type', 'text/css; charset=UTF-8');
     $this->get(route('assistant.js', 'avatar.js'))->assertOk()->assertHeader('Content-Type', 'text/javascript; charset=UTF-8');
+    $this->get(route('assistant.js', 'chat.js'))->assertOk()->assertHeader('Content-Type', 'text/javascript; charset=UTF-8');
     $this->get('/js/assistant/..%2F..%2Fcomposer.json')->assertNotFound();
     $this->get('/css/assistant/avatar.js')->assertNotFound();
 });

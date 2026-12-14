@@ -113,7 +113,7 @@ final class AssistantServiceProvider extends ServiceProvider
             // Eigen CSS en JS, zodat de chat er op elke site goed uitziet zonder build-stap. Onder
             // css/ en js/: die vallen buiten de catch-all route voor pagina's van core.
             Route::get('/css/assistant/{file}', AssetController::class)->where('file', 'chat\.css')->name('assistant.css');
-            Route::get('/js/assistant/{file}', AssetController::class)->where('file', 'avatar\.js')->name('assistant.js');
+            Route::get('/js/assistant/{file}', AssetController::class)->where('file', '(avatar|chat)\.js')->name('assistant.js');
 
             // Start de pratende avatar. Ondertekend: de chat krijgt de URL pas na de eerste vraag.
             Route::post('/assistant/avatar/{conversation}/start', StartAvatarController::class)

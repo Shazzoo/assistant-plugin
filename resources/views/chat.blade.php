@@ -9,11 +9,10 @@
     <div
         class="assistant-chat__messages"
         aria-live="polite"
-        {{-- Meescrollen met het antwoord, behalve als de bezoeker zelf terugscrolt om iets na te lezen. --}}
-        x-data="{ follow: true }"
-        x-on:scroll="follow = $el.scrollHeight - $el.scrollTop - $el.clientHeight < 40"
+        {{-- Meescrollen met het antwoord, behalve als de bezoeker zelf terugscrolt om iets na te lezen (resources/js/chat.js). --}}
+        x-data="assistantMessages"
+        x-on:scroll="trackScroll"
         x-on:submit.window="follow = true"
-        x-init="new MutationObserver(() => { if (follow) $el.scrollTop = $el.scrollHeight }).observe($el, { childList: true, subtree: true, characterData: true })"
     >
         @if (empty($messages) && filled($this->greeting()))
             <div class="assistant-chat__answer">
@@ -117,7 +116,8 @@
                         {{-- Readonly in plaats van disabled: zo houdt het veld de focus tijdens het antwoord. --}}
                         @readonly($isAnswering)
                         aria-busy="{{ $isAnswering ? 'true' : 'false' }}"
-                        x-on:assistant-answered.window="if (! $el.contains(document.activeElement) && (document.activeElement === document.body || $el.closest('[data-assistant-chat]').contains(document.activeElement)) && ! matchMedia('(pointer: coarse)').matches) $el.focus({ preventScroll: true })"
+                        x-data="assistantPrompt"
+                        x-on:assistant-answered.window="refocus"
                     >
                 </label>
                 <label class="assistant-chat__trap" aria-hidden="true">
